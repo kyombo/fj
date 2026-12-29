@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'><meta name='theme-color' content='[[BG]]'><title>[[TITLE]]</title><meta name='description' content='[[DESC]]'>[[FONTS]]<style>
+:root{--a:[[A]];--a2:[[A2]];--bg:[[BG]];--bga:[[BGA]];--ink:[[INK]];--mut:[[MUT]];--ln:[[LN]];--cd:[[CARDBG]];--on:[[ON]];--gls:[[GLS]];--serif:'Instrument Serif','Iowan Old Style','Palatino Linotype',Georgia,serif;--sans:'Inter','Segoe UI',system-ui,-apple-system,sans-serif}
+[[BASECSS]]
+@keyframes spin{to{transform:rotate(360deg)}}
+body{overflow-x:hidden}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(20px,4vw,60px);align-items:center;min-height:calc(100vh - 90px);padding:20px 0 50px}
+h1{font-weight:800;font-size:clamp(40px,5.8vw,92px);line-height:1;letter-spacing:-.04em;margin:22px 0 20px}h1 em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--a);letter-spacing:-.02em}
+.lead{font-size:clamp(16px,1.5vw,19px);color:var(--mut);max-width:500px}
+.stage{position:relative;height:clamp(400px,52vw,580px);perspective:1500px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.stage:active{cursor:grabbing}
+.glow{position:absolute;left:50%;top:48%;width:72%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--a),transparent 65%);opacity:.32;filter:blur(34px);transform:translate(-50%,-50%);animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5;transform:translate(-50%,-50%) scale(1.1)}}
+.ring{position:relative;width:200px;height:260px;margin-top:-30px;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;transform:rotateY(calc(var(--i) * 360deg / [[N]])) translateZ([[R]]px);border-radius:18px;overflow:hidden;background:var(--cd);border:1px solid var(--ln);box-shadow:0 30px 60px -20px rgba(0,0,0,.55);-webkit-box-reflect:below 10px linear-gradient(transparent 62%,rgba(255,255,255,.18));display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff}
+.face .fi{position:absolute;inset:0;background:var(--cd) center/cover no-repeat}.face.ph .fi{background:radial-gradient(circle at 25% 18%,var(--a),transparent 62%),radial-gradient(circle at 90% 95%,var(--a2),transparent 58%),var(--cd)}
+.face::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 30%,rgba(0,0,0,.6))}
+.face b,.face span{position:relative;z-index:1;text-shadow:0 2px 12px rgba(0,0,0,.6)}.face b{font-size:17px;line-height:1.2}.face span{font-size:12px;opacity:.85;margin-top:2px}
+.floor{position:absolute;bottom:5%;left:12%;right:12%;height:46px;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);filter:blur(10px)}
+.badge{position:absolute;right:1%;top:2%;width:112px;height:112px;color:var(--ink);animation:spin 18s linear infinite}
+.ft div,.pc,.cc{transform-style:preserve-3d;will-change:transform}
+@media(max-width:900px){.hero,.two{grid-template-columns:1fr}.nl a:not(.nb){display:none}.stage{height:420px}.badge{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){.strip div,.glow,.badge{animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style></head><body>
+<header><a class='lg' href='#top'><i></i>[[NAME]]</a><nav class='nl'>[[NAV]]</nav></header>
+<main id='top'>
+<div class='wrap'><div class='hero'><div>[[PILL]]<h1>[[H1]]</h1><p class='lead'>[[LEAD]]</p><div class='cta'><a class='b1' href='[[CTAHREF]]'>[[CTATEXT]]</a><a class='b2' href='[[SECHREF]]'>[[SECTEXT]]</a></div>[[PROOF]]</div>
+<div class='stage' id='stage'><div class='glow'></div><div class='ring' id='ring'>[[RING]]</div><div class='floor'></div><svg class='badge' viewBox='0 0 120 120'><defs><path id='cp' d='M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0'/></defs><text font-size='11' letter-spacing='3' fill='currentColor'><textPath href='#cp'>DRAG TO SPIN &#8226; DRAG TO SPIN &#8226; </textPath></text></svg></div></div></div>
+[[STRIP]]
+[[SECTIONS]]
+</main>
+<footer><div class='wrap'><span>&copy; [[YEAR]] [[NAME]]</span><span>[[FOOT]]</span></div></footer>
+<script>
+(function(){
+var d=document,$=function(s,e){return (e||d).querySelector(s)},$$=function(s,e){return [].slice.call((e||d).querySelectorAll(s))};
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+var hd=$('header');function sc(){hd.classList.toggle('sc',scrollY>10)}addEventListener('scroll',sc,{passive:true});sc();
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});$$('section .wrap>*,.pc,.cc,.ft div,.gal div,.ct div').forEach(function(e){e.classList.add('rv');io.observe(e)})}
+var ring=$('#ring'),stage=$('#stage'),ang=0,vel=.2,drag=false,lx=0,tilt=-9,tt=-9,lastY=scrollY;
+function frame(){if(!drag){ang+=vel;vel+=(.2-vel)*.03}tilt+=(tt-tilt)*.08;ring.style.transform='rotateX('+tilt.toFixed(2)+'deg) rotateY('+ang.toFixed(2)+'deg)';if(!calm)requestAnimationFrame(frame)}
+ring.style.transform='rotateX(-9deg)';
+stage.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX});
+addEventListener('pointerup',function(){drag=false});
+addEventListener('pointermove',function(e){if(drag){var dx=e.clientX-lx;lx=e.clientX;ang+=dx*.45;vel=dx*.45}});
+stage.addEventListener('mousemove',function(e){var r=stage.getBoundingClientRect();tt=-9+((e.clientY-r.top)/r.height-.5)*-16});
+stage.addEventListener('mouseleave',function(){tt=-9});
+addEventListener('scroll',function(){var y=scrollY;ang+=(y-lastY)*.12;lastY=y},{passive:true});
+if(!calm)requestAnimationFrame(frame);
+if(fine&&!calm){$$('.ft div,.pc,.cc').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateY('+(x*12).toFixed(2)+'deg) rotateX('+(-y*12).toFixed(2)+'deg) translateZ(8px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})}
+})();
+</script></body></html>
